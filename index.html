@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>MARBLE — Personal Space</title>
+<link rel="stylesheet" href="marble.css">
+</head>
+<body>
+<main class="workspace">
+  <div class="topline">
+    <div class="traffic"><i></i><i></i><i></i></div>
+    <div class="wordmark">MARBLE <span>· HTML · CSS · JS</span></div>
+    <div class="top-caption">Personal / studio</div>
+  </div>
+
+  <section class="app-shell">
+    <div class="page-heading">
+      <p class="eyebrow" id="eyebrow">YOUR SPACE</p>
+      <h1 id="pageTitle">Home</h1>
+      <p class="subtitle" id="pageSubtitle">Everything in one place</p>
+    </div>
+
+    <div class="screen-content" id="screenContent" aria-live="polite">
+      <section class="greeting panel">
+        <div class="sun-icon">✳</div>
+        <div><strong>Good morning, Maya</strong><small>2 tasks due today</small></div>
+      </section>
+      <section class="list-panel panel">
+        <div class="list-row"><span>Weekly review</span><small>10:30</small></div>
+        <div class="list-row"><span>Design sync moved</span><small>Thu</small></div>
+      </section>
+    </div>
+
+    <nav class="marble" aria-label="Main" id="marble">
+      <span class="marble-ball" id="marbleBall"></span>
+      <button class="marble-tab is-active" type="button" data-page="home" aria-selected="true">
+        <svg class="marble-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5H14v-6h-4v6H3.5z"/></svg><span class="marble-label">Home</span>
+      </button>
+      <button class="marble-tab" type="button" data-page="search" aria-selected="false">
+        <svg class="marble-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg><span class="marble-label">Search</span>
+      </button>
+      <button class="marble-tab" type="button" data-page="library" aria-selected="false">
+        <svg class="marble-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v14H4zM8 3v5M16 3v5M8 11h8M8 15h5"/></svg><span class="marble-label">Library</span>
+      </button>
+      <button class="marble-tab" type="button" data-page="alerts" aria-selected="false">
+        <svg class="marble-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="marble-label">Alerts</span>
+      </button>
+      <button class="marble-tab" type="button" data-page="you" aria-selected="false">
+        <svg class="marble-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4 3.5-6 8-6s7.5 2 8 6"/></svg><span class="marble-label">You</span>
+      </button>
+    </nav>
+  </section>
+
+  <section class="code-dock" aria-label="Implementation code preview">
+    <article class="code-panel html-panel">
+      <h2><i></i>index.html</h2>
+      <pre><code><tag>&lt;div</tag> class=<str>"marble"</str>
+  aria-label=<str>"Main"</str><tag>&gt;</tag>
+  <tag>&lt;button</tag> class=<str>"marble-tab"</str>
+    type=<str>"button"</str>
+    aria-selected=<str>"true"</str>
+    data-value=<str>"home"</str><tag>&gt;</tag>
+    <tag>&lt;svg</tag> class=<str>"marble-icon"</str><tag>&gt;</tag>
+    <tag>&lt;span</tag> class=<str>"marble-label"</str><tag>&gt;</tag></code></pre>
+    </article>
+    <article class="code-panel css-panel">
+      <h2><i></i>marble.css</h2>
+      <pre><code><sel>.marble-ball</sel> {
+  position: absolute;
+  width: var(--marble-ball);
+  height: var(--marble-ball);
+  will-change: transform;
+}
+<sel>.marble-tab[data-lit]::before</sel>
+  { opacity: 1; }</code></pre>
+    </article>
+    <article class="code-panel js-panel">
+      <h2><i></i>marble.js</h2>
+      <pre><code><kw>const</kw> LIFT = 4;
+<kw>function</kw> tune() {
+  <kw>const</kw> px = Math.abs(b.target
+    - b.x), d = px / pitch;
+  b.k = STIFF / (1 + .4 *
+    Math.max(0, d - 1));
+  b.dir = Math.sign(
+    b.target - b.x) || 1;
+}</code></pre>
+    </article>
+  </section>
+</main>
+<script src="marble.js"></script>
+</body>
+</html>
